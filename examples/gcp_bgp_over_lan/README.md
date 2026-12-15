@@ -5,7 +5,7 @@ In this example, a GCP transit group is deployed with BGP over LAN enabled and t
 ```hcl
 module "transit_gcp" {
   source  = "terraform-aviatrix-modules/mc-transit-group/aviatrix"
-  version = "9.0.0"
+  version = "10.2.0"
 
   cloud           = "GCP"
   name            = "transit-gcp"

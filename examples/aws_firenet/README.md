@@ -5,7 +5,7 @@ In this example, a transit group is deployed with Transit FireNet and segmentati
 ```hcl
 module "transit_firenet_aws" {
   source  = "terraform-aviatrix-modules/mc-transit-group/aviatrix"
-  version = "9.0.0"
+  version = "10.2.0"
 
   cloud                  = "AWS"
   name                   = "transit-firenet-aws"

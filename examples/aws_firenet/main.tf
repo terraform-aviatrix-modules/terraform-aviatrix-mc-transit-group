@@ -1,6 +1,6 @@
 module "transit_firenet_aws" {
   source  = "terraform-aviatrix-modules/mc-transit-group/aviatrix"
-  version = "9.0.0"
+  version = "10.2.0"
 
   cloud                  = "AWS"
   name                   = "transit-firenet-aws"

@@ -415,3 +415,11 @@ variable "tags" {
   type        = map(string)
   default     = null
 }
+
+# --- Optional Smart Gateway ---
+
+variable "enable_route_resolver" {
+  description = "Enable the Smart Gateway route resolver on the transit group. Requires the Smart Gateway underlay mesh (aviatrix_smart_gateway_fabric) to be enabled, which is managed outside of this module. When left unset, the current setting on the group is kept."
+  type        = bool
+  default     = null
+}

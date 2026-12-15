@@ -107,6 +107,9 @@ resource "aviatrix_transit_group" "default" {
 
   # Optional GCP
   enable_global_vpc = var.enable_global_vpc
+
+  # Optional Smart Gateway
+  enable_route_resolver = var.enable_route_resolver
 }
 
 ###############################################################################

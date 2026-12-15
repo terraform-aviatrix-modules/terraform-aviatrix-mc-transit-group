@@ -5,7 +5,7 @@ In this example, a simple AWS transit group is deployed with two gateways using 
 ```hcl
 module "transit_aws" {
   source  = "terraform-aviatrix-modules/mc-transit-group/aviatrix"
-  version = "9.0.0"
+  version = "10.2.0"
 
   cloud    = "AWS"
   name     = "transit-aws"

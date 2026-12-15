@@ -1,5 +1,12 @@
 # terraform-aviatrix-mc-transit-group release notes
 
+## 10.2.0
+### Add support for the Smart Gateway route resolver
+A new variable `enable_route_resolver` has been added to enable the Smart Gateway route resolver on the transit group. The default is `null`, which keeps the current setting on the group, so existing deployments are unaffected. The value is passed through to the provider, which validates it together with the controller. The Smart Gateway feature and underlay mesh are fabric-wide settings and are not managed by this module; use `aviatrix_config_feature` and `aviatrix_smart_gateway_fabric` for that.
+
+### Align with controller and provider 10.2
+This module requires Aviatrix Controller and Terraform provider version 10.2.0 or higher.
+
 ## 9.0.0
 ### Initial release
 Initial release of the mc-transit-group module, built on the `aviatrix_transit_group` and `aviatrix_transit_instance` resources introduced in controller 9.0.

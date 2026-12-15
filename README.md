@@ -10,7 +10,7 @@ This module uses the gateway group model introduced in controller version 9.0, w
 
 | Module version | Terraform version | Controller version | Terraform provider version |
 | :------------- | :---------------- | :----------------- | :------------------------- |
-| v9.0.0         | >= 1.3.0          | >= 9.0             | >= 9.0.0                   |
+| v10.2.0        | >= 1.3.0          | >= 10.2            | >= 10.2.0                  |
 
 Check [release notes](https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/RELEASE_NOTES.md) for more details.
 Check [Compatibility list](https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/COMPATIBILITY.md) for older versions.
@@ -24,7 +24,7 @@ See [examples](https://github.com/terraform-aviatrix-modules/terraform-aviatrix-
 ```hcl
 module "transit_aws" {
   source  = "terraform-aviatrix-modules/mc-transit-group/aviatrix"
-  version = "9.0.0"
+  version = "10.2.0"
 
   cloud    = "AWS"
   name     = "transit-aws"
@@ -43,7 +43,7 @@ module "transit_aws" {
 ```hcl
 module "transit_aws_firenet" {
   source  = "terraform-aviatrix-modules/mc-transit-group/aviatrix"
-  version = "9.0.0"
+  version = "10.2.0"
 
   cloud          = "AWS"
   name           = "transit-firenet"
@@ -103,6 +103,7 @@ The following variables are optional:
 | private_route_table_config | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> | [] | List of private route table labels (Azure). |
 | enable_active_standby | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/gcp.png?raw=true" title="GCP"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/oci.png?raw=true" title="OCI"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/alibaba.png?raw=true" title="Alibaba"> | false | Enable active-standby mode. |
 | enable_active_standby_preemptive | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/gcp.png?raw=true" title="GCP"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/oci.png?raw=true" title="OCI"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/alibaba.png?raw=true" title="Alibaba"> | null | Enable preemptive mode for active-standby. |
+| enable_route_resolver | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/gcp.png?raw=true" title="GCP"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/oci.png?raw=true" title="OCI"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/alibaba.png?raw=true" title="Alibaba"> | null | Enable the Smart Gateway route resolver on the transit group. When unset, the current setting is kept. Requires the Smart Gateway underlay mesh (aviatrix_smart_gateway_fabric) and provider 10.2.0 or higher. |
 | enable_learned_cidrs_approval | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/gcp.png?raw=true" title="GCP"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/oci.png?raw=true" title="OCI"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/alibaba.png?raw=true" title="Alibaba"> | false | Enable learned CIDRs approval. |
 | learned_cidrs_approval_mode | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/gcp.png?raw=true" title="GCP"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/oci.png?raw=true" title="OCI"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/alibaba.png?raw=true" title="Alibaba"> | null | Learned CIDRs approval mode. Valid values: gateway, connection. |
 | approved_learned_cidrs | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/gcp.png?raw=true" title="GCP"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/oci.png?raw=true" title="OCI"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/alibaba.png?raw=true" title="Alibaba"> | null | Set of approved learned CIDRs. |
