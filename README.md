@@ -122,6 +122,8 @@ The following variables are optional:
 | tags | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/gcp.png?raw=true" title="GCP"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/oci.png?raw=true" title="OCI"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/alibaba.png?raw=true" title="Alibaba"> | null | Module-level tags applied to all instances. |
 | tunnel_detection_time | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/azure.png?raw=true" title="Azure"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/gcp.png?raw=true" title="GCP"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/oci.png?raw=true" title="OCI"> <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/alibaba.png?raw=true" title="Alibaba"> | null | Module-level default for tunnel detection time in seconds. |
 | rx_queue_size | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> | null | Module-level default for rx queue size (AWS). |
+| enable_encrypt_volume | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> | false | Module-level default for EBS volume encryption. |
+| customer_managed_keys | <img src="https://github.com/terraform-aviatrix-modules/terraform-aviatrix-mc-transit-group/blob/main/img/aws.png?raw=true" title="AWS"> | null | Customer managed key ID for EBS Volume encryption. |
 
 #### Instance Object
 
@@ -140,6 +142,8 @@ Each entry in the `instances` map supports the following optional attributes:
 | insane_mode_az | Insane mode availability zone. |
 | tunnel_detection_time | Per-instance tunnel detection time override. |
 | rx_queue_size | Per-instance rx queue size override. |
+| enable_encrypt_volume | Per-instance EBS encryption override (AWS). |
+| customer_managed_keys | Per-instance customer managed keys override (AWS). |
 | filtered_spoke_vpc_routes | Filtered spoke VPC routes for this instance. |
 | excluded_advertised_spoke_routes | Excluded advertised spoke routes for this instance. |
 | customized_transit_vpc_routes | Set of customized transit VPC routes for this instance. |

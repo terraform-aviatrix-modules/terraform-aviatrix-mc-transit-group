@@ -164,6 +164,8 @@ resource "aviatrix_transit_instance" "this" {
   insane_mode                    = each.value.insane_mode != null ? each.value.insane_mode : var.insane_mode
   insane_mode_az                 = each.value.insane_mode_az
   rx_queue_size                  = each.value.rx_queue_size != null ? each.value.rx_queue_size : var.rx_queue_size
+  enable_encrypt_volume          = each.value.enable_encrypt_volume != null ? each.value.enable_encrypt_volume : var.enable_encrypt_volume
+  customer_managed_keys          = each.value.customer_managed_keys != null ? each.value.customer_managed_keys : var.customer_managed_keys
   enable_monitor_gateway_subnets = each.value.enable_monitor_gateway_subnets
   monitor_exclude_list           = each.value.monitor_exclude_list
 

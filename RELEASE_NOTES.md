@@ -4,6 +4,9 @@
 ### Add support for the Smart Gateway route resolver
 A new variable `enable_route_resolver` has been added to enable the Smart Gateway route resolver on the transit group. The default is `null`, which keeps the current setting on the group, so existing deployments are unaffected. The value is passed through to the provider, which validates it together with the controller. The Smart Gateway feature and underlay mesh are fabric-wide settings and are not managed by this module; use `aviatrix_config_feature` and `aviatrix_smart_gateway_fabric` for that.
 
+### Add support for EBS volume encryption with customer managed keys
+New variables `enable_encrypt_volume` and `customer_managed_keys` enable EBS volume encryption (AWS) on the gateway instances. They can be set at module level and overridden per instance in the `instances` map. Defaults are `false` and `null`, so existing deployments are unaffected. Encryption cannot be disabled once enabled. This follows the `aviatrix_transit_instance` support added in provider 10.2.0.
+
 ### Align with controller and provider 10.2
 This module requires Aviatrix Controller and Terraform provider version 10.2.0 or higher.
 

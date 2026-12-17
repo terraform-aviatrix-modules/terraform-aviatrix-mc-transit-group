@@ -355,6 +355,8 @@ variable "instances" {
     insane_mode                      = optional(bool)
     insane_mode_az                   = optional(string)
     rx_queue_size                    = optional(string)
+    enable_encrypt_volume            = optional(bool)
+    customer_managed_keys            = optional(string)
     enable_monitor_gateway_subnets   = optional(bool)
     monitor_exclude_list             = optional(set(string))
     azure_eip_name_resource_group    = optional(string)
@@ -406,6 +408,19 @@ variable "tunnel_detection_time" {
 
 variable "rx_queue_size" {
   description = "Module-level default for rx queue size (AWS). Can be overridden per instance."
+  type        = string
+  default     = null
+}
+
+variable "enable_encrypt_volume" {
+  description = "Module-level default for EBS volume encryption (AWS). Can be overridden per instance."
+  type        = bool
+  default     = false
+  nullable    = false
+}
+
+variable "customer_managed_keys" {
+  description = "Module-level default for customer managed keys ARN (AWS). Can be overridden per instance."
   type        = string
   default     = null
 }
